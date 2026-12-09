@@ -1,0 +1,20 @@
+{
+  "name": "agent-wrangler-christmas-theme",
+  "version": "1.0.0",
+  "description": "The Christmas theme for Agent Wrangler.",
+  "type": "module",
+  "private": true,
+  "license": "Apache-2.0",
+  "wranglerExtension": {
+    "id": "christmas-theme",
+    "label": "Christmas theme",
+    "description": "Adds the Christmas theme to Settings › Appearance.",
+    "author": "psjamesh",
+    "requires": [],
+    "engines": { "wranglerApi": "^2.0.0" },
+    "boardApi": "^2.0.0"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\""
+  }
+}
