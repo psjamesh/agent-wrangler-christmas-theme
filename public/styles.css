@@ -1,5 +1,7 @@
 #christmas-scene,
-#christmas-scene * {
+#christmas-scene *,
+#christmas-lights,
+#christmas-lights * {
   pointer-events: none;
   user-select: none;
 }
@@ -85,44 +87,41 @@
 #christmas-scene .xmas-trees-back path { fill: #1b2a92; }
 #christmas-scene .xmas-trees-front path { fill: #0b1352; }
 
-#christmas-scene .xmas-lights {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 48px;
+#christmas-lights {
+  opacity: 0.8;
 }
 
-#christmas-scene .xmas-wire {
+#christmas-lights .xmas-wire {
   position: absolute;
   top: 0;
   left: 0;
   overflow: visible;
 }
 
-#christmas-scene .xmas-wire path {
+#christmas-lights .xmas-wire path {
   fill: none;
   stroke: #1f2a52;
   stroke-width: 1.6;
 }
 
-#christmas-scene .xmas-bulb {
+#christmas-lights .xmas-bulb {
   position: absolute;
   width: 12px;
   height: 21px;
   margin-left: -6px;
   transform-origin: 50% 0;
+  scale: 0.66;
   --on: #ff3b5c;
   --dim: #6a1f33;
   --glow: rgba(255, 59, 92, 0.55);
 }
 
-#christmas-scene .xmas-gold { --on: #ffd23f; --dim: #6e5a1e; --glow: rgba(255, 210, 63, 0.5); }
-#christmas-scene .xmas-green { --on: #3df08a; --dim: #1b6340; --glow: rgba(61, 240, 138, 0.5); }
-#christmas-scene .xmas-blue { --on: #3fb2ff; --dim: #1b4a72; --glow: rgba(63, 178, 255, 0.55); }
-#christmas-scene .xmas-pink { --on: #ff6ad5; --dim: #6e2a5e; --glow: rgba(255, 106, 213, 0.5); }
+#christmas-lights .xmas-gold { --on: #ffd23f; --dim: #6e5a1e; --glow: rgba(255, 210, 63, 0.5); }
+#christmas-lights .xmas-green { --on: #3df08a; --dim: #1b6340; --glow: rgba(61, 240, 138, 0.5); }
+#christmas-lights .xmas-blue { --on: #3fb2ff; --dim: #1b4a72; --glow: rgba(63, 178, 255, 0.55); }
+#christmas-lights .xmas-pink { --on: #ff6ad5; --dim: #6e2a5e; --glow: rgba(255, 106, 213, 0.5); }
 
-#christmas-scene .xmas-cap {
+#christmas-lights .xmas-cap {
   position: absolute;
   left: 3px;
   top: 0;
@@ -132,7 +131,7 @@
   background: linear-gradient(90deg, #2c3458, #59628a 50%, #2c3458);
 }
 
-#christmas-scene .xmas-glass {
+#christmas-lights .xmas-glass {
   position: absolute;
   left: 0;
   top: 5px;
@@ -142,7 +141,7 @@
   background: var(--dim);
 }
 
-#christmas-scene .xmas-lit {
+#christmas-lights .xmas-lit {
   position: absolute;
   left: -16px;
   top: -9px;
@@ -244,13 +243,14 @@
 #christmas-scene .xmas-sparkles circle { fill: #fff6c8; opacity: 0.8; }
 
 #christmas-scene.xmas-paused,
-#christmas-scene.xmas-paused * {
+#christmas-scene.xmas-paused *,
+#christmas-lights.xmas-paused * {
   animation-play-state: paused !important;
 }
 
 #christmas-scene.xmas-still .xmas-sway,
 #christmas-scene.xmas-still .xmas-snow,
-#christmas-scene.xmas-still .xmas-lit,
+#christmas-lights.xmas-still .xmas-lit,
 #christmas-scene.xmas-still .xmas-bob {
   animation: none !important;
 }
@@ -262,7 +262,7 @@
 @media (prefers-reduced-motion: reduce) {
   #christmas-scene .xmas-sway,
   #christmas-scene .xmas-snow,
-  #christmas-scene .xmas-lit,
+  #christmas-lights .xmas-lit,
   #christmas-scene .xmas-bob {
     animation: none !important;
   }

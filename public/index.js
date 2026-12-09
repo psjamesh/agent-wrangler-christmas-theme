@@ -1,11 +1,13 @@
 const SENTINEL = '--christmas-scene';
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const ROOT_STYLE = 'position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;contain:strict;';
+export const LIGHTS_Z = 2147483647;
+const LIGHTS_STYLE = `position:fixed;top:0;left:0;right:0;height:34px;z-index:${LIGHTS_Z};pointer-events:none;overflow:hidden;contain:strict;`;
 export const BULB_COLOURS = ['red', 'gold', 'green', 'blue', 'pink'];
 export const BULB_SPACING = 54;
 const SWAG_BULBS = 6;
-const SWAG_TOP = 7;
-const SWAG_DEPTH = 13;
+export const SWAG_TOP = 3;
+export const SWAG_DEPTH = 6;
 const FIRST_FLIGHT_MS = [20_000, 45_000];
 const FLIGHT_GAP_MS = [180_000, 360_000];
 
@@ -219,8 +221,9 @@ function mountScene(doc, win) {
   root.appendChild(snowLayer(SNOW_LAYERS[2]));
 
   const lights = doc.createElement('div');
-  lights.className = 'xmas-lights';
-  root.appendChild(lights);
+  lights.id = 'christmas-lights';
+  lights.setAttribute('aria-hidden', 'true');
+  lights.style.cssText = LIGHTS_STYLE;
 
   const santa = doc.createElement('div');
   santa.className = 'xmas-santa';
@@ -239,8 +242,8 @@ function mountScene(doc, win) {
     const wire = doc.createElementNS(SVG_NS, 'svg');
     wire.setAttribute('class', 'xmas-wire');
     wire.setAttribute('width', String(layout.width));
-    wire.setAttribute('height', '40');
-    wire.setAttribute('viewBox', `0 0 ${layout.width} 40`);
+    wire.setAttribute('height', '20');
+    wire.setAttribute('viewBox', `0 0 ${layout.width} 20`);
     const path = doc.createElementNS(SVG_NS, 'path');
     path.setAttribute('d', layout.wire);
     wire.appendChild(path);
@@ -311,8 +314,11 @@ function mountScene(doc, win) {
   };
   santa.addEventListener('animationend', onFlightEnd);
 
+  const layers = [root, lights];
+  const setState = (name, on) => { for (const layer of layers) layer.classList.toggle(name, on); };
+
   const onVisibility = () => {
-    root.classList.toggle('xmas-paused', Boolean(doc.hidden));
+    setState('xmas-paused', Boolean(doc.hidden));
     if (doc.hidden) { cancel(); return; }
     if (flying || still() || timer) return;
     schedule(nextAt && nextAt > Date.now() ? nextAt - Date.now() : between([5_000, 15_000]));
@@ -320,16 +326,17 @@ function mountScene(doc, win) {
   doc.addEventListener('visibilitychange', onVisibility);
 
   const onMotion = () => {
-    root.classList.toggle('xmas-still', still());
+    setState('xmas-still', still());
     if (still()) { cancel(); land_(); } else if (!timer && !flying && !doc.hidden) schedule(between(FIRST_FLIGHT_MS));
   };
   motion?.addEventListener?.('change', onMotion);
 
-  root.classList.toggle('xmas-still', still());
-  root.classList.toggle('xmas-paused', Boolean(doc.hidden));
+  setState('xmas-still', still());
+  setState('xmas-paused', Boolean(doc.hidden));
   if (!still() && !doc.hidden) schedule(between(FIRST_FLIGHT_MS));
 
   doc.body.appendChild(root);
+  doc.body.appendChild(lights);
 
   return {
     destroy() {
@@ -340,6 +347,7 @@ function mountScene(doc, win) {
       motion?.removeEventListener?.('change', onMotion);
       santa.removeEventListener('animationend', onFlightEnd);
       root.remove();
+      lights.remove();
     },
   };
 }

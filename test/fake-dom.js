@@ -110,6 +110,7 @@ export function fakeDom() {
     querySelector: (sel) => all(documentElement).find((el) => matches(el, sel)) ?? null,
     addEventListener(type, fn) { if (!docListeners.has(type)) docListeners.set(type, new Set()); docListeners.get(type).add(fn); },
     removeEventListener(type, fn) { docListeners.get(type)?.delete(fn); },
+    dispatch(type) { for (const fn of docListeners.get(type) ?? []) fn({ type }); },
   };
 
   class MutationObserver {
@@ -137,6 +138,7 @@ export function fakeDom() {
     counts: () => ({
       observers: observers.size,
       scenes: doc.querySelectorAll('div#christmas-scene').length,
+      lights: doc.querySelectorAll('div#christmas-lights').length,
       timers: timers.size,
       visibilityListeners: docListeners.get('visibilitychange')?.size ?? 0,
       resizeListeners: winListeners.get('resize')?.size ?? 0,

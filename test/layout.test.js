@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import ext, { BULB_COLOURS, BULB_SPACING, lightsLayout, snowTile, treeCluster, treePath } from '../public/index.js';
+import ext, { BULB_COLOURS, BULB_SPACING, SWAG_DEPTH, SWAG_TOP, lightsLayout, snowTile, treeCluster, treePath } from '../public/index.js';
 import manifest from '../index.js';
 
 const pkg = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
@@ -44,7 +44,7 @@ test('lightsLayout covers the width and cycles every colour', () => {
     const { bulbs, width: wireWidth } = lightsLayout(width);
     assert.ok(bulbs.at(-1).x >= width - BULB_SPACING, `last bulb reaches the edge at ${width}`);
     assert.ok(wireWidth >= width);
-    for (const b of bulbs) assert.ok(b.y >= 7 && b.y <= 20, `bulb hangs below the wire at ${b.y}`);
+    for (const b of bulbs) assert.ok(b.y >= SWAG_TOP && b.y <= SWAG_TOP + SWAG_DEPTH, `bulb hangs below the wire at ${b.y}`);
   }
   const colours = new Set(lightsLayout(1280).bulbs.map((b) => b.colour));
   assert.deepEqual([...colours].sort(), [...BULB_COLOURS].sort());

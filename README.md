@@ -42,6 +42,10 @@ module replaces the older one, so an update never leaves two scenes.
 
 - The scene sits behind the board (`z-index: -1`) and ignores the pointer, so every click goes to
   the board. Tiles and cards are translucent, so the scene shows through while text stays readable.
+- The fairy lights are a separate thin strip along the top, layered above everything on the board,
+  including the top bar and modal backdrops. The strip also ignores the pointer, and its bulbs are
+  small and slightly translucent, so column titles and icons underneath stay readable. Only dialogs
+  the browser puts in its top layer (such as the full-screen terminal) cover it.
 - All the movement is CSS animation of `transform` and `opacity`, which the browser runs off the main
   thread. The snow is three tiled layers rather than one element per flake. In Chrome, the board
   uses about 0.7 ms of main-thread time a second with the theme on, against 0.1 ms with Dark, with

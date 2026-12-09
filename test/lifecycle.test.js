@@ -85,12 +85,13 @@ for (const [name, make] of loaders) {
     await flush();
     const live = dom.counts();
     assert.equal(live.scenes, 1);
+    assert.equal(live.lights, 1);
     assert.equal(live.timers, 1);
 
     clearTheme(dom, loader);
     assert.equal(loader.unload(ID), true);
     await flush();
-    assert.deepEqual(dom.counts(), { observers: 0, scenes: 0, timers: 0, visibilityListeners: 0, resizeListeners: 0 });
+    assert.deepEqual(dom.counts(), { observers: 0, scenes: 0, lights: 0, timers: 0, visibilityListeners: 0, resizeListeners: 0 });
 
     await loader.load([entry(`${tag}-2`)]);
     selectTheme(dom, loader);
@@ -99,7 +100,7 @@ for (const [name, make] of loaders) {
 
     loader.unload(ID);
     await flush();
-    assert.deepEqual(dom.counts(), { observers: 0, scenes: 0, timers: 0, visibilityListeners: 0, resizeListeners: 0 });
+    assert.deepEqual(dom.counts(), { observers: 0, scenes: 0, lights: 0, timers: 0, visibilityListeners: 0, resizeListeners: 0 });
   });
 
   test(`${name}: unloading while the theme is still selected removes the scene`, async () => {
@@ -112,7 +113,7 @@ for (const [name, make] of loaders) {
 
     loader.unload(ID);
     await flush();
-    assert.deepEqual(dom.counts(), { observers: 0, scenes: 0, timers: 0, visibilityListeners: 0, resizeListeners: 0 });
+    assert.deepEqual(dom.counts(), { observers: 0, scenes: 0, lights: 0, timers: 0, visibilityListeners: 0, resizeListeners: 0 });
 
     dom.doc.body.style.setProperty('--christmas-scene', 'off');
     dom.doc.body.style.setProperty('--christmas-scene', 'on');
@@ -130,11 +131,11 @@ for (const [name, make] of loaders) {
     release();
     await loading;
     await flush();
-    assert.deepEqual(dom.counts(), { observers: 0, scenes: 0, timers: 0, visibilityListeners: 0, resizeListeners: 0 });
+    assert.deepEqual(dom.counts(), { observers: 0, scenes: 0, lights: 0, timers: 0, visibilityListeners: 0, resizeListeners: 0 });
 
     selectTheme(dom, loader);
     await flush();
-    assert.deepEqual(dom.counts(), { observers: 0, scenes: 0, timers: 0, visibilityListeners: 0, resizeListeners: 0 });
+    assert.deepEqual(dom.counts(), { observers: 0, scenes: 0, lights: 0, timers: 0, visibilityListeners: 0, resizeListeners: 0 });
   });
 }
 
@@ -150,6 +151,6 @@ test('a second module revision registering without an unload replaces the first'
     mod.default.register({ api: { onThemeChange: () => () => {} } });
   }
   await flush();
-  const { scenes, timers, visibilityListeners, resizeListeners } = dom.counts();
-  assert.deepEqual({ scenes, timers, visibilityListeners, resizeListeners }, { scenes: 1, timers: 1, visibilityListeners: 1, resizeListeners: 1 });
+  const { scenes, lights, timers, visibilityListeners, resizeListeners } = dom.counts();
+  assert.deepEqual({ scenes, lights, timers, visibilityListeners, resizeListeners }, { scenes: 1, lights: 1, timers: 1, visibilityListeners: 1, resizeListeners: 1 });
 });
