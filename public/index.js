@@ -2,12 +2,13 @@ const SENTINEL = '--christmas-scene';
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const ROOT_STYLE = 'position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;contain:strict;';
 export const LIGHTS_Z = 2147483647;
-const LIGHTS_STYLE = `position:fixed;top:0;left:0;right:0;height:34px;z-index:${LIGHTS_Z};pointer-events:none;overflow:hidden;contain:strict;`;
+export const LIGHTS_HEIGHT = 64;
+const LIGHTS_STYLE = `position:fixed;top:0;left:0;right:0;height:${LIGHTS_HEIGHT}px;z-index:${LIGHTS_Z};pointer-events:none;overflow:hidden;contain:strict;`;
 export const BULB_COLOURS = ['red', 'gold', 'green', 'blue', 'pink'];
 export const BULB_SPACING = 54;
 const SWAG_BULBS = 6;
 export const SWAG_TOP = 3;
-export const SWAG_DEPTH = 6;
+export const SWAG_DEPTH = 22;
 const FIRST_FLIGHT_MS = [20_000, 45_000];
 const FLIGHT_GAP_MS = [180_000, 360_000];
 
@@ -242,8 +243,8 @@ function mountScene(doc, win) {
     const wire = doc.createElementNS(SVG_NS, 'svg');
     wire.setAttribute('class', 'xmas-wire');
     wire.setAttribute('width', String(layout.width));
-    wire.setAttribute('height', '20');
-    wire.setAttribute('viewBox', `0 0 ${layout.width} 20`);
+    wire.setAttribute('height', String(LIGHTS_HEIGHT));
+    wire.setAttribute('viewBox', `0 0 ${layout.width} ${LIGHTS_HEIGHT}`);
     const path = doc.createElementNS(SVG_NS, 'path');
     path.setAttribute('d', layout.wire);
     wire.appendChild(path);
