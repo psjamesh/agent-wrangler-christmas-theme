@@ -9,14 +9,39 @@ const SWAG_DEPTH = 13;
 const FIRST_FLIGHT_MS = [20_000, 45_000];
 const FLIGHT_GAP_MS = [180_000, 360_000];
 
-let current = null;
+const EXT_ID = 'christmas-theme';
+const LIVE = Symbol.for('agent-wrangler.christmas-theme');
 
 export default {
   register(slots) {
-    current?.dispose();
-    current = createController(slots.api, globalThis.document, globalThis.window);
+    attach(slots.api, globalThis.document, globalThis.window);
   },
 };
+
+export function attach(api, doc, win) {
+  globalThis[LIVE]?.dispose();
+  const controller = createController(api, doc, win);
+  const links = doc.querySelectorAll?.(`link[data-ext="${EXT_ID}"]`) ?? [];
+  const sheet = links[links.length - 1];
+  let unloadWatch = null;
+  let disposed = false;
+  const live = {
+    dispose() {
+      if (disposed) return;
+      disposed = true;
+      unloadWatch?.disconnect();
+      unloadWatch = null;
+      controller.dispose();
+      if (globalThis[LIVE] === live) delete globalThis[LIVE];
+    },
+  };
+  if (sheet?.parentNode) {
+    unloadWatch = new win.MutationObserver(() => { if (!sheet.isConnected) live.dispose(); });
+    unloadWatch.observe(sheet.parentNode, { childList: true });
+  }
+  globalThis[LIVE] = live;
+  return live;
+}
 
 export function mulberry32(seed) {
   let a = seed >>> 0;

@@ -33,7 +33,10 @@ Choose **Christmas** in **Settings › Appearance**. Requires Agent Wrangler hos
 `styles/christmas/theme.json` sets the palette and the night-sky gradient. It also sets the
 `christmas-scene` colour variable, which tells the board half that the theme is in use.
 `public/index.js` draws the scene only while that variable is on the page, and removes it as soon as
-another theme is chosen or the extension is turned off.
+another theme is chosen. The board has no unload hook for a board half, so the module also watches its
+own stylesheet `<link>`, which the board removes when the extension is turned off. When that link goes,
+the module stops all its watchers, timers and listeners and removes the scene. A newer copy of the
+module replaces the older one, so an update never leaves two scenes.
 
 - The scene sits behind the board (`z-index: -1`) and ignores the pointer, so every click goes to
   the board. Tiles and cards are translucent, so the scene shows through while text stays readable.
@@ -53,7 +56,16 @@ another theme is chosen or the extension is turned off.
 
 ## Develop
 
-`npm test` checks the manifest and the drawing helpers. To see the theme without installing it, copy
+`npm test` checks the manifest, the drawing helpers, and that turning the extension off and loading an
+updated copy leaves exactly one scene and no leftover watchers. It uses a small stand-in for the
+board's extension loader. Set `AW_CORE_DIR` to an Agent Wrangler checkout to run the same checks
+against the board's real loader as well:
+
+```sh
+AW_CORE_DIR=~/vcs/agent-wrangler npm test
+```
+
+To see the theme without installing it, copy
 the repository to `<data dir>/extensions/christmas-theme/` of a separate Agent Wrangler instance
 (`AW_DATA_DIR` and `AW_PORT`), start it and choose Christmas.
 
