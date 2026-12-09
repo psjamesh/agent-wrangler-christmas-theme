@@ -35,7 +35,9 @@ Choose **Christmas** in **Settings › Appearance**. Requires Agent Wrangler hos
 `public/index.js` draws the scene only while that variable is on the page, and removes it as soon as
 another theme is chosen. The board has no unload hook for a board half, so the module also watches its
 own stylesheet `<link>`, which the board removes when the extension is turned off. When that link goes,
-the module stops all its watchers, timers and listeners and removes the scene. A newer copy of the
+the module stops all its watchers, timers and listeners and removes the scene. If the extension is
+turned off before the module has finished loading, the link is already gone and the module does not
+start at all. A newer copy of the
 module replaces the older one, so an update never leaves two scenes.
 
 - The scene sits behind the board (`z-index: -1`) and ignores the pointer, so every click goes to

@@ -19,26 +19,23 @@ export default {
 };
 
 export function attach(api, doc, win) {
+  const links = doc.querySelectorAll(`link[data-ext="${EXT_ID}"]`);
+  const sheet = links[links.length - 1];
+  if (!sheet?.parentNode) return null;
   globalThis[LIVE]?.dispose();
   const controller = createController(api, doc, win);
-  const links = doc.querySelectorAll?.(`link[data-ext="${EXT_ID}"]`) ?? [];
-  const sheet = links[links.length - 1];
-  let unloadWatch = null;
+  const unloadWatch = new win.MutationObserver(() => { if (!sheet.isConnected) live.dispose(); });
   let disposed = false;
   const live = {
     dispose() {
       if (disposed) return;
       disposed = true;
-      unloadWatch?.disconnect();
-      unloadWatch = null;
+      unloadWatch.disconnect();
       controller.dispose();
       if (globalThis[LIVE] === live) delete globalThis[LIVE];
     },
   };
-  if (sheet?.parentNode) {
-    unloadWatch = new win.MutationObserver(() => { if (!sheet.isConnected) live.dispose(); });
-    unloadWatch.observe(sheet.parentNode, { childList: true });
-  }
+  unloadWatch.observe(sheet.parentNode, { childList: true });
   globalThis[LIVE] = live;
   return live;
 }
