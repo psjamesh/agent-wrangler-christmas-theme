@@ -2,7 +2,7 @@ import { beforeEach, test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { fakeDom, flush } from './fake-dom.js';
-import { LIGHTS_Z, attach } from '../public/index.js';
+import { LIGHTS_HEIGHT, LIGHTS_Z, SWAG_DEPTH, SWAG_TOP, attach } from '../public/index.js';
 
 const css = fs.readFileSync(new URL('../public/styles.css', import.meta.url), 'utf8');
 
@@ -35,9 +35,20 @@ test('the lights are their own layer above the board while the rest of the scene
   assert.match(lights.style.cssText, /pointer-events:none;/);
   assert.equal(lights.getAttribute('aria-hidden'), 'true');
   const height = Number(/height:(\d+)px/.exec(lights.style.cssText)[1]);
-  assert.ok(height <= 40, `strip is thin (${height}px)`);
+  assert.equal(height, LIGHTS_HEIGHT);
+  assert.ok(height > 34 && height <= 80, `the lights hang onto the page without covering the board (${height}px)`);
+  assert.ok(height >= SWAG_TOP + SWAG_DEPTH + 35, 'the deepest bulb and its glow fit inside the layer');
+  const wire = lights.children.find((c) => c.getAttribute?.('class') === 'xmas-wire');
+  assert.equal(wire.getAttribute('height'), String(LIGHTS_HEIGHT));
   assert.ok(lights.children.filter((c) => c.className?.startsWith?.('xmas-bulb')).length > 10);
   assert.ok(!descendants(scene).some((c) => String(c.className).startsWith('xmas-bulb')));
+});
+
+test('the bulbs are full size and the wire droops in deep swags', () => {
+  const bulb = /#christmas-lights \.xmas-bulb \{([^}]*)\}/.exec(css)[1];
+  const scale = /scale:\s*([\d.]+)/.exec(bulb);
+  assert.ok(!scale || Number(scale[1]) >= 0.9, `bulbs are bigger than the old 66% (${scale?.[1] ?? 1})`);
+  assert.ok(SWAG_DEPTH >= 18, `swags droop well below the anchors (${SWAG_DEPTH}px)`);
 });
 
 test('the stylesheet keeps the lights translucent and click-through', () => {
